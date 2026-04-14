@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apbatech | Agensi Digital AI Premium</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        zinc: {
+                            850: '#1f1f22',
+                            900: '#18181b',
+                            950: '#09090b',
+                        },
+                        brand: {
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                        },
+                        accent: {
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 8s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'scanline': 'scanline 3s linear infinite',
+                        'marquee': 'marquee 45s linear infinite',
+                        'marquee-reverse': 'marquee 45s linear infinite reverse',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        scanline: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' }
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000000; /* Pure black */
+            color: #fafafa;
+        }
+
+        /* Smooth Scroll & Reveal (Premium Blur Effect) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            filter: blur(10px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); /* Apple-like spring ease */
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Premium Section Dividers */
+        .premium-divider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+        }
+        .premium-divider-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+        }
+
+        /* Vercel/Framer Style Gradients */
+        .text-glow {
+            background: linear-gradient(to right, #ffffff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-animated {
+            background: linear-gradient(to right, #818cf8, #c084fc, #38bdf8, #818cf8);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-x 8s linear infinite;
+        }
+
+        /* SaaS Card (Bento Box) Base */
+        .saas-card {
+            background: linear-gradient(180deg, rgba(24,24,27,0.4) 0%, rgba(9,9,11,0.8) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .saas-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        /* Subtle Grid Pattern (Vercel style dot matrix) */
+        .bg-dots {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Floating Nav */
+        .nav-floating {
+            background: rgba(9, 9, 11, 0.7);
+            backdrop-filter: saturate(180%) blur(16px);
+            -webkit-backdrop-filter: saturate(180%) blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-brand-500/30 selection:text-white relative">
+
+    <!-- Ambient Background Lighting -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none flex justify-center">
+        <!-- Vercel-like top gradient glow -->
+        <div class="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-brand-600/10 rounded-full mix-blend-screen filter blur-[120px]"></div>
+        <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-accent-600/10 rounded-full mix-blend-screen filter blur-[100px]"></div>
+        <div class="absolute inset-0 bg-dots opacity-[0.15] mask-image:linear-gradient(to_bottom,black,transparent)]" style="-webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 100%);"></div>
+    </div>
+
+    <!-- Navigation (Floating Pill Style) -->
+    <div class="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 transition-all duration-300" id="nav-container">
+        <nav class="nav-floating rounded-full px-6 py-3 flex items-center justify-between w-full max-w-5xl shadow-2xl shadow-black/50">
+            <div class="flex items-center gap-3 cursor-pointer">
+                <!-- Sleek minimal logo -->
+                <div class="w-7 h-7 rounded-full bg-white flex items-center justify-center">
+                    <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <span class="font-semibold text-lg tracking-tight text-white">Apbatech</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-1 bg-white/5 rounded-full px-2 py-1 border border-white/5">
+                <a href="#services" class="text-zinc-400 hover:text-white hover:bg-white/10 px-4 py-1.5 rounded-full text-sm font-medium transition-all">Layanan</a>
+                <a href="#solutions" class="text-zinc-400 hover:text-white hover:bg-white/10 px-4 py-1.5 rounded-full text-sm font-medium transition-all">Solusi</a>
+                <a href="#ai-builder" class="text-zinc-400 hover:text-white hover:bg-white/10 px-4 py-1.5 rounded-full text-sm font-medium transition-all">Pembuat AI</a>
+                <a href="#portfolio" class="text-zinc-400 hover:text-white hover:bg-white/10 px-4 py-1.5 rounded-full text-sm font-medium transition-all">Portofolio</a>
+            </div>
+
+            <div class="hidden md:block">
+                <a href="#contact" class="inline-flex items-center justify-center px-5 py-2 text-sm font-medium rounded-full text-black bg-white hover:bg-zinc-200 transition-colors shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:shadow-[0_0_25px_rgba(255,255,255,0.4)]">
+                    Mulai Proyek
+                </a>
+            </div>
+
+            <!-- Mobile menu -->
+            <div class="md:hidden flex items-center">
+                <button type="button" class="text-zinc-400 hover:text-white focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center justify-center min-h-screen">
+        <div class="premium-divider-bottom"></div>
+        
+        <!-- Full Screen Background Video -->
+        <div class="absolute inset-0 z-0">
+            <video 
+                autoplay 
+                loop 
+                muted 
+                playsinline 
+                class="w-full h-full object-cover scale-105"
+            >
+                <source src="https://cdn.coverr.co/videos/coverr-abstract-neon-lines-5242/1080p.mp4" type="video/mp4">
+            </video>
+            <!-- Dark Overlay for readability and smooth blending -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-[#000000]"></div>
+            <div class="absolute inset-0 bg-brand-900/10 mix-blend-color"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
+            
+            <!-- Launch Badge -->
+            <div class="reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/50 border border-zinc-700/50 mb-8 backdrop-blur-md shadow-xl cursor-pointer hover:bg-zinc-800/80 transition-colors">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                </span>
+                <span class="text-xs font-medium text-zinc-300">Memperkenalkan Apbatech AI Engine v2.0 <span class="text-zinc-500 mx-1">|</span> <span class="text-white">Pelajari lebih lanjut &rarr;</span></span>
+            </div>
+
+            <!-- Massive Headline -->
+            <h1 class="reveal text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter text-white leading-[1.1] mb-6 max-w-5xl mx-auto drop-shadow-2xl">
+                Bangun kehadiran digital Anda.<br />
+                <span class="text-gradient-animated drop-shadow-lg">Secepat Anda berpikir.</span>
+            </h1>
+
+            <p class="reveal mt-6 text-lg text-zinc-300 sm:text-xl max-w-2xl mx-auto font-light drop-shadow-md" style="transition-delay: 100ms;">
+                Transformasikan bisnis Anda menjadi perusahaan digital yang kuat. Kami menggabungkan infrastruktur AI elit dengan ahli teknologi kelas dunia untuk meluncurkan platform 10x lebih cepat.
+            </p>
+
+            <div class="reveal mt-10 flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay: 200ms;">
+                <a href="#ai-demo" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 text-base font-medium rounded-full text-black bg-white hover:bg-zinc-200 transition-all shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:-translate-y-0.5">
+                    Coba Pembuat AI
+                    <svg class="ml-2 -mr-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+                <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 text-base font-medium rounded-full text-white bg-zinc-900/80 border border-zinc-700 backdrop-blur-sm hover:bg-zinc-800 hover:border-zinc-600 transition-all">
+                    Pesan Konsultasi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RUNNING TEXT (CROSSED MARQUEES) -->
+    <div class="relative z-20 w-full overflow-hidden h-[180px] md:h-[280px] flex items-center justify-center mt-[-4rem] md:mt-[-6rem] mb-16 md:mb-20">
+        
+        <!-- Ribbon 1 (Menyilang ke Kanan Atas, Bergerak ke Kiri) -->
+        <div class="absolute w-[120vw] flex overflow-hidden border-y-2 border-black bg-[#63B3EC] py-3 md:py-4 transform rotate-6 shadow-[0_0_30px_rgba(0,0,0,0.5)] z-10">
+            <!-- Block 1 -->
+            <div class="flex whitespace-nowrap animate-marquee items-center flex-shrink-0">
+                <!-- Set 1 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 2 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 3 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 4 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+            </div>
+            <!-- Block 2 (Duplicate for seamless loop) -->
+            <div class="flex whitespace-nowrap animate-marquee items-center flex-shrink-0" aria-hidden="true">
+                <!-- Set 1 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 2 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 3 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 4 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+            </div>
+        </div>
+
+        <!-- Ribbon 2 (Menyilang ke Kiri Atas, Bergerak ke Kanan) -->
+        <div class="absolute w-[120vw] flex overflow-hidden border-y-2 border-black bg-yellow-400 py-3 md:py-4 transform -rotate-6 shadow-[0_10px_40px_rgba(0,0,0,0.8)] z-20">
+            <!-- Block 1 -->
+            <div class="flex whitespace-nowrap animate-marquee-reverse items-center flex-shrink-0">
+                <!-- Set 1 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 2 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 3 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 4 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+            </div>
+            <!-- Block 2 (Duplicate for seamless loop) -->
+            <div class="flex whitespace-nowrap animate-marquee-reverse items-center flex-shrink-0" aria-hidden="true">
+                <!-- Set 1 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 2 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 3 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+                <!-- Set 4 -->
+                <span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Arsitektur Web</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Desain UI/UX</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Otomatisasi AI</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Aplikasi Seluler</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span><span class="text-base md:text-xl font-mono tracking-widest text-black uppercase mx-6">Pemasaran Digital</span><span class="text-black/40 mx-4 font-bold text-base md:text-xl">-</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORE SERVICES (Bento Grid) -->
+    <section id="services" class="py-32 relative z-10">
+        <div class="premium-divider"></div>
+        <!-- Ambient Glow -->
+        <div class="absolute top-1/4 left-0 w-96 h-96 bg-brand-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-20 reveal">
+                <h2 class="text-brand-400 font-mono tracking-widest text-xs uppercase mb-3">Infrastruktur Inti</h2>
+                <h3 class="text-4xl md:text-5xl font-bold tracking-tighter text-white">
+                    Segala yang Anda butuhkan untuk berkembang.
+                </h3>
+                <p class="mt-4 max-w-2xl text-lg text-zinc-400 font-light">
+                    Ekosistem layanan digital ujung-ke-ujung (end-to-end) yang didukung oleh AI, dirancang untuk mempercepat peluncuran dan memaksimalkan performa.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[250px]">
+                <!-- Bento Item 1: Web Dev (Span 2 cols on Desktop) -->
+                <div class="saas-card rounded-3xl p-8 flex flex-col justify-between md:col-span-2 group reveal">
+                    <div class="flex justify-between items-start">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-brand-500/20 group-hover:border-brand-500/30 transition-all">
+                            <svg class="w-6 h-6 text-zinc-300 group-hover:text-brand-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20">Bantuan AI</span>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-bold text-white tracking-tight mb-2">Arsitektur Web</h4>
+                        <p class="text-zinc-400 text-sm font-light">Aplikasi web berkinerja tinggi yang diluncurkan di edge, dibangun dengan framework modern (React, Next.js). Dirancang untuk skala global dan latensi nol.</p>
+                    </div>
+                </div>
+
+                <!-- Bento Item 2: UI/UX -->
+                <div class="saas-card rounded-3xl p-8 flex flex-col justify-between group reveal" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-accent-500/20 group-hover:border-accent-500/30 transition-all">
+                        <svg class="w-6 h-6 text-zinc-300 group-hover:text-accent-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white tracking-tight mb-2">Desain UI/UX</h4>
+                        <p class="text-zinc-400 text-sm font-light">Antarmuka yang presisi dan berbasis data, dirancang untuk memaksimalkan konversi.</p>
+                    </div>
+                </div>
+
+                <!-- Bento Item 3: AI Automation -->
+                <div class="saas-card rounded-3xl p-8 flex flex-col justify-between group reveal relative overflow-hidden" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-accent-600/10 rounded-full blur-[60px] pointer-events-none group-hover:bg-accent-600/20 transition-colors"></div>
+                    <div class="flex justify-between items-start relative z-10">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-accent-500/20 group-hover:border-accent-500/30 transition-all shadow-[0_0_15px_rgba(168,85,247,0)] group-hover:shadow-[0_0_15px_rgba(168,85,247,0.3)]">
+                            <svg class="w-6 h-6 text-zinc-300 group-hover:text-accent-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-white/10 text-white border border-white/10">AI Penuh</span>
+                    </div>
+                    <div class="relative z-10">
+                        <h4 class="text-xl font-bold text-white tracking-tight mb-2">Otomatisasi AI</h4>
+                        <p class="text-zinc-400 text-sm font-light">LLM dan alur kerja kustom untuk mengotomatiskan seluruh operasi bisnis.</p>
+                    </div>
+                </div>
+
+                <!-- Bento Item 4: Mobile App -->
+                <div class="saas-card rounded-3xl p-8 flex flex-col justify-between group reveal" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-cyan-500/20 group-hover:border-cyan-500/30 transition-all">
+                        <svg class="w-6 h-6 text-zinc-300 group-hover:text-cyan-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white tracking-tight mb-2">Aplikasi Seluler</h4>
+                        <p class="text-zinc-400 text-sm font-light">Aplikasi native & lintas platform iOS/Android yang dibangun untuk performa cepat.</p>
+                    </div>
+                </div>
+
+                <!-- Bento Item 5: Marketing -->
+                <div class="saas-card rounded-3xl p-8 flex flex-col justify-between group reveal" style="transition-delay: 400ms;">
+                    <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-orange-500/20 group-hover:border-orange-500/30 transition-all">
+                        <svg class="w-6 h-6 text-zinc-300 group-hover:text-orange-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white tracking-tight mb-2">Pemasaran Digital</h4>
+                        <p class="text-zinc-400 text-sm font-light">Kampanye pemasaran dan strategi SEO berbasis data untuk menguasai pangsa pasar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT WE CAN BUILD (Features List Style) -->
+    <section class="py-32 relative z-10">
+        <div class="premium-divider"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-12 gap-16 items-start">
+                <div class="lg:col-span-5 sticky top-32 mb-12 lg:mb-0 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold tracking-tighter text-white mb-6">Dibangun untuk skala besar.<br>Dirancang untuk memberikan dampak.</h2>
+                    <p class="text-zinc-400 font-light mb-8">Baik Anda membutuhkan alat HR internal atau platform E-commerce publik berskala raksasa, infrastruktur kami dapat menanganinya.</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-white font-medium hover:text-brand-400 transition-colors">
+                        Jelajahi teknologi kami
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <!-- List Item -->
+                    <div class="saas-card rounded-2xl p-6 md:p-8 flex gap-6 hover:bg-zinc-900/80 transition-colors reveal">
+                        <div class="hidden sm:flex text-zinc-600 font-mono text-sm mt-1">01</div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Dasbor & Pemantauan</h3>
+                            <p class="text-zinc-400 text-sm font-light leading-relaxed">Pusatkan data bisnis Anda ke dalam dasbor real-time dengan desain memukau. Buat keputusan lebih cepat dengan wawasan berbasis AI.</p>
+                        </div>
+                    </div>
+                    <!-- List Item -->
+                    <div class="saas-card rounded-2xl p-6 md:p-8 flex gap-6 hover:bg-zinc-900/80 transition-colors reveal" style="transition-delay: 100ms;">
+                        <div class="hidden sm:flex text-zinc-600 font-mono text-sm mt-1">02</div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Sistem Keuangan & SDM (ERP)</h3>
+                            <p class="text-zinc-400 text-sm font-light leading-relaxed">Otomatiskan tugas administratif. Kami mengintegrasikan sistem ERP, HRIS, dan pelacakan keuangan yang aman serta disesuaikan dengan protokol kepatuhan tertentu.</p>
+                        </div>
+                    </div>
+                    <!-- List Item -->
+                    <div class="saas-card rounded-2xl p-6 md:p-8 flex gap-6 hover:bg-zinc-900/80 transition-colors reveal" style="transition-delay: 200ms;">
+                        <div class="hidden sm:flex text-zinc-600 font-mono text-sm mt-1">03</div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Pemasaran Digital & Pelatihan AI</h3>
+                            <p class="text-zinc-400 text-sm font-light leading-relaxed">Kami tidak hanya menjalankan kampanye; kami melatih tim Anda untuk memanfaatkan AI dalam pembuatan konten dan analitik, memangkas biaya pemasaran secara drastis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI HYBRID SYSTEM HIGHLIGHT -->
+    <section class="py-24 relative z-10 overflow-hidden">
+        <div class="premium-divider"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-[2rem] border border-white/10 bg-zinc-950 p-8 md:p-16 overflow-hidden reveal">
+                <!-- Massive glow -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-full max-h-96 bg-gradient-to-r from-brand-600/30 to-accent-600/30 blur-[100px] rounded-full pointer-events-none"></div>
+                
+                <div class="relative z-10 flex flex-col lg:flex-row items-center gap-12 text-center lg:text-left">
+                    <!-- Bagian Teks Kiri -->
+                    <div class="flex-1">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-6 text-xs font-medium text-zinc-300">
+                            <svg class="w-3.5 h-3.5 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            Rahasia Utama Kami
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-bold tracking-tighter text-white mb-6">Sistem Hibrida AI + Manusia</h2>
+                        <p class="text-lg text-zinc-400 font-light mb-8 max-w-2xl">
+                            Kami menggunakan model AI khusus untuk menulis kode dasar, membuat tata letak, dan menyusun konten dalam hitungan detik. Kemudian, <strong class="text-white font-medium">teknisi dan desainer senior manusia</strong> kami menyempurnakan, mengamankan, dan memastikan kualitasnya memenuhi standar tingkat perusahaan (enterprise).
+                        </p>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-8 border-t border-white/10 pt-8">
+                            <div>
+                                <div class="text-4xl font-bold tracking-tighter text-white">10x</div>
+                                <div class="text-zinc-500 text-sm mt-1">Pengiriman Lebih Cepat</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-bold tracking-tighter text-white">99%</div>
+                                <div class="text-zinc-500 text-sm mt-1">Kode Bebas Bug</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-bold tracking-tighter text-white">-40%</div>
+                                <div class="text-zinc-500 text-sm mt-1">Pengurangan Biaya</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual UI Kanan -->
+                    <div class="flex-1 w-full relative mt-20 lg:mt-0 lg:ml-12 perspective-[2000px]">
+                        <!-- Decorative Glow Utama -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-brand-600/20 to-accent-600/20 blur-[80px] rounded-full pointer-events-none"></div>
+                        
+                        <!-- Main Composition -->
+                        <div class="relative w-full max-w-md mx-auto transform transition-all duration-700 hover:scale-[1.02]">
+                            
+                            <!-- Base Image Plate (Abstrak AI / Data) -->
+                            <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl aspect-square">
+                                <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80" alt="Sistem Hibrida AI" class="w-full h-full object-cover opacity-40 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-tr from-[#09090b] via-[#09090b]/40 to-transparent"></div>
+                            </div>
+
+                            <!-- Floating Element 1: Sisi AI -->
+                            <div class="absolute top-8 -left-4 md:-left-12 bg-black/70 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-[0_20px_40px_rgba(0,0,0,0.5)] flex items-center gap-4 animate-float z-10">
+                                <div class="w-12 h-12 rounded-full bg-brand-500/20 flex items-center justify-center border border-brand-500/30 shadow-[0_0_15px_rgba(99,102,241,0.2)]">
+                                    <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-bold text-white tracking-tight">Kecerdasan AI</div>
+                                    <div class="text-xs text-brand-400 font-mono mt-0.5">Memproses data...</div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Element 2: Sisi Manusia -->
+                            <div class="absolute bottom-8 -right-4 md:-right-12 bg-black/70 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-[0_20px_40px_rgba(0,0,0,0.5)] flex items-center gap-4 animate-float z-10" style="animation-delay: 2s;">
+                                <div class="text-right">
+                                    <div class="text-sm font-bold text-white tracking-tight">Validasi Ahli</div>
+                                    <div class="text-xs text-emerald-400 font-mono mt-0.5">Kualitas Terjamin</div>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                                    <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                </div>
+                            </div>
+
+                            <!-- Connecting Data Line Effect -->
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[2px] bg-gradient-to-r from-brand-500/0 via-accent-500/50 to-emerald-500/0 transform -rotate-45 z-0">
+                                <div class="w-1/3 h-full bg-white blur-[2px] animate-marquee"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS BY INDUSTRY (Sleek Image Cards) -->
+    <section id="solutions" class="py-32 relative z-10">
+        <div class="premium-divider"></div>
+        <!-- Ambient Glow -->
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-accent-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tighter text-white mb-4">Solusi untuk Setiap Sektor</h2>
+                <p class="text-lg text-zinc-400 font-light">Arsitektur yang disesuaikan dengan kepatuhan dan alur kerja spesifik industri.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Government -->
+                <div class="group cursor-pointer reveal">
+                    <div class="relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-zinc-900">
+                        <!-- Monochrome image that gets colored on hover -->
+                        <img src="https://images.unsplash.com/photo-1541872516-60721204d80a?auto=format&fit=crop&w=800&q=80" alt="Government" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90"></div>
+                        
+                        <div class="absolute inset-0 p-8 flex flex-col justify-end transform transition-transform duration-500 group-hover:translate-y-[-10px]">
+                            <h3 class="text-2xl font-bold text-white mb-4">Pemerintah</h3>
+                            <ul class="space-y-2 text-zinc-300 text-sm font-light opacity-80 group-hover:opacity-100 transition-opacity">
+                                <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-brand-400"></div> Portal E-Government</li>
+                                <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-brand-400"></div> Dasbor Data Publik</li>
+                                <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-brand-400"></div> Arsip Digital Aman</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SMEs / UMKM -->
+                <div class="group cursor-pointer reveal" style="transition-delay: 100ms;">
+                    <div class="relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-zinc-900 ring-1 ring-brand-500/30">
+                        <div class="absolute top-4 right-4 z-20 bg-brand-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">Terpopuler</div>
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="SMEs" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90"></div>
+                        
+                        <div class="absolute inset-0 p-8 flex flex-col justify-end transform transition-transform duration-500 group-hover:translate-y-[-10px]">
+                            <h3 class="text-2xl font-bold text-white mb-4">UKM & UMKM</h3>
+                            <ul class="space-y-2 text-zinc-300 text-sm font-light opacity-80 group-hover:opacity-100 transition-opacity">
+                                <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-brand-400"></div> Profil Perusahaan Modern</li>
+                                <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-brand-400"></div> Integrasi POS Cloud</li>
+                                <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-brand-400"></div> Pemasaran Otomatis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="group cursor-pointer reveal" style="transition-delay: 200ms;">
+                    <div class="relative h-[400px] rounded-3xl overflow-hidden border border-white/10 bg-zinc-900">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Enterprise" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-80 transition-all duration-700 ease-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90"></div>
+                        
+                        <div class="absolute inset-0 p-8 flex flex-col justify-end transform transition-transform duration-500 group-hover:translate-y-[-10px]">
+                            <h3 class="text-2xl font-bold text-white mb-4">Perusahaan (Enterprise)</h3>
+                            <ul class="space-y-2 text-zinc-300 text-sm font-light opacity-80 group-hover:opacity-100 transition-opacity">
+                                <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-brand-400"></div> Sistem ERP Kustom</li>
+                                <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-brand-400"></div> Otomatisasi Alur Kerja AI</li>
+                                <li class="flex items-center gap-2"><div class="w-1 h-1 rounded-full bg-brand-400"></div> Infrastruktur Ketersediaan Tinggi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI BUILDER STEPS (Minimal Node Style) -->
+    <section id="ai-builder" class="py-32 relative z-10">
+        <div class="premium-divider"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <h2 class="text-4xl md:text-5xl font-bold tracking-tighter text-white mb-20 reveal">Dari instruksi (prompt) hingga produksi dalam hitungan menit.</h2>
+
+            <div class="relative max-w-5xl mx-auto">
+                <!-- Connecting Line -->
+                <div class="hidden md:block absolute top-8 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-4">
+                    <!-- Step 1 -->
+                    <div class="relative z-10 flex flex-col items-center reveal">
+                        <div class="w-16 h-16 rounded-full bg-black border border-zinc-700 flex items-center justify-center mb-6 shadow-xl relative z-10 shadow-black text-white font-mono text-xl">
+                            1
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-tight mb-2">Instruksi</h3>
+                        <p class="text-zinc-500 text-sm font-light px-4">Deskripsikan konsep bisnis Anda dengan bahasa sehari-hari.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative z-10 flex flex-col items-center reveal" style="transition-delay: 100ms;">
+                        <div class="w-16 h-16 rounded-full bg-black border border-brand-500/50 flex items-center justify-center mb-6 shadow-xl relative z-10 shadow-[0_0_20px_rgba(99,102,241,0.2)] text-brand-400 font-mono text-xl">
+                            2
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-tight mb-2">Buat</h3>
+                        <p class="text-zinc-500 text-sm font-light px-4">Mesin AI menyusun tata letak dan menulis draf teks awal.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative z-10 flex flex-col items-center reveal" style="transition-delay: 200ms;">
+                        <div class="w-16 h-16 rounded-full bg-black border border-zinc-700 flex items-center justify-center mb-6 shadow-xl relative z-10 shadow-black text-white font-mono text-xl">
+                            3
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-tight mb-2">Sempurnakan</h3>
+                        <p class="text-zinc-500 text-sm font-light px-4">Ahli manusia kami memoles desain dan memastikan keamanan.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative z-10 flex flex-col items-center reveal" style="transition-delay: 300ms;">
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(255,255,255,0.3)] relative z-10 text-black font-mono text-xl">
+                            4
+                        </div>
+                        <h3 class="text-lg font-bold text-white tracking-tight mb-2">Luncurkan</h3>
+                        <p class="text-zinc-500 text-sm font-light px-4">Publikasikan instan ke jaringan edge global. Tanpa waktu henti (zero downtime).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI DEMO (Command Palette Style) -->
+    <section id="ai-demo" class="py-32 relative z-10">
+        <div class="premium-divider"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 reveal">
+                <h2 class="text-3xl font-bold tracking-tighter text-white mb-4">Rasakan Pengalaman AI Apbatech</h2>
+                <p class="text-zinc-400 font-light">Ketik ide Anda di bawah ini untuk melihat keajaibannya.</p>
+            </div>
+
+            <div class="reveal max-w-2xl mx-auto relative group">
+                <!-- Glow behind palette -->
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-500/20 via-accent-500/20 to-brand-500/20 rounded-2xl blur-lg opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                
+                <!-- Command Palette Input -->
+                <div class="relative bg-[#111111] border border-white/10 rounded-2xl flex items-center p-2 shadow-2xl">
+                    <div class="pl-4 pr-3 text-zinc-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <input type="text" class="flex-1 bg-transparent border-none text-white placeholder-zinc-600 focus:outline-none text-base md:text-lg font-light py-3" placeholder="Buat portofolio minimalis untuk seorang arsitek..." disabled>
+                    
+                    <div class="hidden sm:flex items-center gap-2 pr-4">
+                        <kbd class="px-2 py-1 bg-zinc-800 border border-zinc-700 rounded text-xs text-zinc-400 font-mono">⌘</kbd>
+                        <kbd class="px-2 py-1 bg-zinc-800 border border-zinc-700 rounded text-xs text-zinc-400 font-mono">K</kbd>
+                    </div>
+                    
+                    <button class="ml-2 bg-white text-black hover:bg-zinc-200 font-medium px-6 py-3 rounded-xl transition-colors cursor-pointer shadow-sm">
+                        Buat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="contact" class="py-32 relative z-10">
+        <div class="premium-divider"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <h2 class="text-5xl md:text-7xl font-bold tracking-tighter text-white mb-8">Siap untuk berkembang?</h2>
+            <p class="text-xl text-zinc-400 font-light mb-12 max-w-2xl mx-auto">Bergabunglah dengan perusahaan-perusahaan visioner yang membangun masa depan industri mereka bersama Apbatech.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#" class="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full text-black bg-white hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:-translate-y-0.5">
+                    Mulai Proyek
+                </a>
+                <a href="#services" class="inline-flex items-center justify-center px-8 py-4 border border-zinc-800 text-base font-medium rounded-full text-zinc-300 hover:text-white hover:bg-zinc-900 transition-all">
+                    Hubungi Sales
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Minimalist) -->
+    <footer class="bg-black pt-20 pb-10 relative z-10">
+        <div class="premium-divider"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-16">
+                <!-- Brand -->
+                <div class="col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <span class="font-bold text-lg text-white tracking-tight">Apbatech</span>
+                    </div>
+                    <p class="text-zinc-500 text-sm max-w-xs font-light">Dirancang untuk masa depan. Kami menggabungkan kecepatan AI dengan ketepatan manusia untuk membangun infrastruktur digital tingkat atas.</p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-medium mb-4 text-sm">Layanan</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Arsitektur Web</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Desain UI/UX</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Otomatisasi AI</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Aplikasi Seluler</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <h4 class="text-white font-medium mb-4 text-sm">Perusahaan</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Karir</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="text-white font-medium mb-4 text-sm">Hukum</h4>
+                    <ul class="space-y-3 text-sm text-zinc-500 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Syarat Layanan</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Keamanan</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-600 font-light">
+                <p>&copy; 2026 Apbatech Inc. Hak cipta dilindungi undang-undang.</p>
+                <div class="flex gap-4 items-center">
+                    <span class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div> Sistem Beroperasi</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intersection Observer for scroll animations (spring-like reveal)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+
+            // Floating Nav Hide/Show on Scroll
+            let lastScrollY = window.scrollY;
+            const navContainer = document.getElementById('nav-container');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    if (window.scrollY > lastScrollY) {
+                        // Scrolling down - hide slightly
+                        navContainer.style.transform = 'translateY(-150%)';
+                    } else {
+                        // Scrolling up - show
+                        navContainer.style.transform = 'translateY(0)';
+                    }
+                } else {
+                    navContainer.style.transform = 'translateY(0)';
+                }
+                lastScrollY = window.scrollY;
+            });
+        });
+    </script>
+</body>
+</html>
